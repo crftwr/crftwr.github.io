@@ -10,7 +10,8 @@
     icon        the page's favicon
 {%- endcomment -%}
 {%- assign lang = page.lang | default: "en" -%}
-{%- assign is_home = false -%}{%- if page.url == "/" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- if lang == "ja" -%}{%- assign home_url = "/ja/" -%}{%- else -%}{%- assign home_url = "/" -%}{%- endif -%}
+{%- assign is_home = false -%}{%- if page.url == "/" or page.url == "/ja/" -%}{%- assign is_home = true -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
@@ -46,7 +47,7 @@
 {% endif %}<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
-<header><span>{% unless is_home %}<a href="{{ '/' | relative_url }}">&larr; craftware</a>{% endunless %}</span><span>
+<header><span>{% unless is_home %}<a href="{{ home_url | relative_url }}">&larr; craftware</a>{% endunless %}</span><span>
 {%- if page.alt -%}
 {%- if lang == "ja" -%}<a href="{{ page.alt | relative_url }}" hreflang="en" lang="en" data-lang="en">English</a> | <strong>日本語</strong>
 {%- else -%}<strong>English</strong> | <a href="{{ page.alt | relative_url }}" hreflang="ja" lang="ja" data-lang="ja">日本語</a>{%- endif %} &middot; {% endif -%}

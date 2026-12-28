@@ -1,0 +1,15 @@
+{%- comment -%} The top page's product cards and other products, in the page's language. {%- endcomment -%}
+{%- assign ja = false -%}{%- if page.lang == "ja" -%}{%- assign ja = true -%}{%- endif -%}
+<div class="cards">
+{%- for p in site.data.products.current %}
+{%- if ja %}{% assign url = p.url_ja | default: p.url %}{% assign what = p.what_ja %}{% else %}{% assign url = p.url %}{% assign what = p.what %}{% endif %}
+<a class="card" href="{{ url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.name }}"><b>{{ p.name }}</b><span>{{ what }}</span></a>
+{%- endfor %}
+</div>
+<h2>{% if ja %}そのほかの製品{% else %}Other Products{% endif %}</h2>
+<ul>
+{%- for p in site.data.products.other %}
+{%- if ja %}{% assign url = p.url_ja | default: p.url %}{% assign what = p.what_ja %}{% else %}{% assign url = p.url %}{% assign what = p.what %}{% endif %}
+<li><a href="{{ url | relative_url }}">{{ p.name }}</a> - {{ what }}</li>
+{%- endfor %}
+</ul>

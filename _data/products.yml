@@ -1,0 +1,54 @@
+# The products on the top page (index.md, ja/index.md), in this order.
+# url_ja / what_ja: the Japanese top page's link and words; url when there is
+# no Japanese page.
+current:
+  - name: Keyhac
+    url: https://crftwr.github.io/keyhac/
+    url_ja: https://crftwr.github.io/keyhac/README.ja.html
+    what: Key customization tool
+    what_ja: キーカスタマイズツール
+    image: /images/1.jpg
+  - name: XeFM
+    url: https://crftwr.github.io/xefm/
+    url_ja: https://crftwr.github.io/xefm/README.ja.html
+    what: Dual pane file manager
+    what_ja: 2画面ファイルマネージャ
+    image: /images/2.jpg
+  - name: EoSh
+    url: https://crftwr.github.io/eosh/
+    what: Terminal shell with rich tab-completion and context-switching
+    what_ja: 強力なタブ補完とコンテキスト切り替えを備えたターミナルシェル
+    image: /images/3.gif
+  - name: PuiKit
+    url: https://crftwr.github.io/puikit/
+    what: Cross platform GUI/TUI framework for Python
+    what_ja: Python 用のクロスプラットフォーム GUI/TUI フレームワーク
+    image: /images/4.png
+  - name: ExoHands
+    url: /exohands/
+    url_ja: /exohands/ja/
+    what: AI agent that works in any desktop app, alongside you (in development)
+    what_ja: どのデスクトップアプリでも、あなたと並んで働く AI エージェント（開発中）
+    image: /images/5.png
+other:
+  - name: Keyhac 1
+    url: https://crftwr.github.io/keyhac/
+    url_ja: https://crftwr.github.io/keyhac/README.ja.html
+    what: Key customization tool - Windows and macOS (succeeded by Keyhac 2)
+    what_ja: キーカスタマイズツール - Windows と macOS（後継は Keyhac 2）
+  - name: CraftLaunch
+    url: /clnch/
+    what: Command line styled application launcher
+    what_ja: コマンドライン型のアプリケーションランチャ
+  - name: 内骨格
+    url: /cfiler/
+    what: Two pane file commander
+    what_ja: 2画面ファイラ
+  - name: LREdit
+    url: /lredit/
+    what: Text editor
+    what_ja: テキストエディタ
+  - name: CraftMemo
+    url: /cmemo/
+    what: Desktop memo
+    what_ja: デスクトップメモ

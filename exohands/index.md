@@ -5,7 +5,7 @@ description: "ExoHands: an AI agent that works in any desktop app on Windows and
 icon: /exohands/images/icon.svg
 alt: /exohands/ja/
 prefer_ja: true
-lang_key: exohands-lang
+lang_key: craftware-lang
 ---
 
 <h1 class="logo"><picture>

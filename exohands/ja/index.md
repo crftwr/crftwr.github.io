@@ -5,7 +5,7 @@ lang: ja
 description: "ExoHands: どのデスクトップアプリでも、あなたの代わりではなく、あなたと並んで働く AI エージェント。Windows と macOS に対応。"
 icon: /exohands/images/icon.svg
 alt: /exohands/
-lang_key: exohands-lang
+lang_key: craftware-lang
 ---
 
 <h1 class="logo"><picture>
