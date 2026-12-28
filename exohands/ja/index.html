@@ -19,7 +19,7 @@ kbd { font: 85% ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; paddin
 </style>
 </head>
 <body>
-<header><span><a href="../../">&larr; craftware</a></span><span><a href="../" hreflang="en" lang="en">English</a> | <strong>日本語</strong> &middot; <a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
+<header><span><a href="../../">&larr; craftware</a></span><span><a href="../" hreflang="en" lang="en" data-lang="en">English</a> | <strong>日本語</strong> &middot; <a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
 <main>
 <h1 class="logo">
   <picture>
@@ -73,5 +73,13 @@ kbd { font: 85% ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; paddin
 </ul>
 </main>
 <footer>&copy; craftware</footer>
+<script>
+// Picking a language in the header switcher is remembered.
+document.querySelectorAll('header a[data-lang]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    try { localStorage.setItem('exohands-lang', a.getAttribute('data-lang')); } catch (e) {}
+  });
+});
+</script>
 </body>
 </html>

@@ -8,6 +8,22 @@
 <link rel="alternate" hreflang="en" href="https://crftwr.github.io/exohands/">
 <link rel="alternate" hreflang="ja" href="https://crftwr.github.io/exohands/ja/">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<script>
+// A visitor who prefers Japanese is sent to the Japanese page. A language
+// picked in the header switcher wins over the browser's languages from then on.
+(function () {
+  var lang = null;
+  try { lang = localStorage.getItem('exohands-lang'); } catch (e) {}
+  if (!lang) {
+    var prefs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < prefs.length; i++) {
+      var primary = String(prefs[i]).toLowerCase().split('-')[0];
+      if (primary === 'ja' || primary === 'en') { lang = primary; break; }
+    }
+  }
+  if (lang === 'ja') location.replace('ja/' + location.hash);
+})();
+</script>
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 .logo { margin: 8px 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
@@ -19,7 +35,7 @@ kbd { font: 85% ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; paddin
 </style>
 </head>
 <body>
-<header><span><a href="../">&larr; craftware</a></span><span><strong>English</strong> | <a href="ja/" hreflang="ja" lang="ja">日本語</a> &middot; <a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
+<header><span><a href="../">&larr; craftware</a></span><span><strong>English</strong> | <a href="ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> &middot; <a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
 <main>
 <h1 class="logo">
   <picture>
@@ -75,5 +91,13 @@ It will be offered here, and for Windows in the Microsoft Store.</p>
 </ul>
 </main>
 <footer>&copy; craftware</footer>
+<script>
+// Picking a language in the header switcher is remembered.
+document.querySelectorAll('header a[data-lang]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    try { localStorage.setItem('exohands-lang', a.getAttribute('data-lang')); } catch (e) {}
+  });
+});
+</script>
 </body>
 </html>
