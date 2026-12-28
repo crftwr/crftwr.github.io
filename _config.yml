@@ -1,0 +1,8 @@
+# craftware's site. Pages written in Markdown use _layouts/default.html; the
+# other pages (old products' pages, generated docs) are plain HTML, kept as is.
+title: craftware
+url: https://crftwr.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false

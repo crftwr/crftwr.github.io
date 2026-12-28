@@ -1,0 +1,57 @@
+---
+layout: default
+title: ExoHands
+description: "ExoHands: an AI agent that works in any desktop app on Windows and macOS, alongside you rather than in your place."
+icon: /exohands/images/icon.svg
+alt: /exohands/ja/
+prefer_ja: true
+lang_key: exohands-lang
+---
+
+<h1 class="logo"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
+<img src="images/logo-light.svg" alt="ExoHands" width="245" height="48">
+</picture></h1>
+
+<p class="lead">Every app, usable through the keyboard and AI as if it were your own hands.</p>
+
+ExoHands is a desktop app for Windows and macOS that lets an AI agent work in any
+application on your own machine, alongside you rather than in your place.
+
+<p class="status"><b>In development.</b> ExoHands has not been released yet, so there is nothing to download.
+It will be offered here, and for Windows in the Microsoft Store.</p>
+
+## What it does
+
+- Say what should be done, asked or shown, and it works in the applications you already use: it reads their windows, presses, types and chooses, as you would.
+- It looks into folders and works on files: it reads them, works on them with a script, and creates, replaces, moves or renames them.
+- On macOS it reads and changes what is in applications that can be scripted, such as Notes, Reminders, Calendar and Mail, without opening their windows, and it writes into text fields without taking the keyboard away from you.
+- It learns. While watching is on, it learns from what you do by hand, and it keeps what worked as skills for the next time.
+
+## You stay in charge
+
+- A task first shows its plan and waits for you to start it. What cannot be undone is still asked about when it comes to it.
+- In a terminal, every step is approved: you see the whole command before it runs.
+- You are asked once for each folder you did not name, and once, with the whole list, before files are replaced, moved or put in the Trash. Nothing is deleted for good.
+- When a task has finished, one button puts back the text and the files it changed.
+- One key stops all tasks.
+
+| Key | |
+|---|---|
+| <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> | Say what should be done, asked or shown |
+| <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>J</kbd> | Go to the task that needs you |
+| <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Return</kbd> (hold) / <kbd>Backspace</kbd> | Approve / reject |
+| <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Escape</kbd> | Stop all tasks |
+
+On a Mac, Alt is the Option key and Backspace is the Delete key.
+
+## What is sent, and what is kept
+
+- What a task reads from windows and files is sent to Claude. Recordings of what tasks did stay on your computer for 30 days; those a skill was learned from stay as long as the skill keeps them.
+- Watching is yours to turn off. While it is on, the applications, windows and pages you use, what you pressed and what fields ended up holding are sent to Claude to learn from. Numbers, keys and tokens are masked, and a long value is sent only as its length.
+- What watching must not see (password fields, private windows, password managers, banking and health sites, and what you add) is never recorded, so it is never sent. A recording stays only until ExoHands has learned from it, and never longer than 7 days.
+
+## What it needs
+
+- Windows or macOS. On macOS it asks for the Accessibility permission, and for Screen Recording when a picture of a window is first needed.
+- Claude, through Claude Code with the sign-in and plan you have, or through the Claude API.
