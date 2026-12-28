@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips - CraftLaunch | craftware</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header><span><a href="../">&larr; craftware</a></span><span><a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
+<main>
+<h1>Tips - CraftLaunch</h1>
+<h2>スタートメニューの中のショートカットを自動的にコマンドとして登録するには</h2>
+<p>config.py に以下のように記述することによって、スタートメニューの中のショートカットを自動的にコマンドとして登録することができます。</p>
+<p>ただし、スタートメニューの内容が変化した後、それを反映させるには、CraftLaunchのなかで、[Reload]する必要があります。</p>
+<pre><code># --------------------------------------------------------------------
+# スタートメニューの中のショートカットをコマンドとして登録する
+if 1:
+    startmenu_items = []
+    MAX_PATH = 260
+    CSIDL_PROGRAMS = 2
+    CSIDL_COMMON_PROGRAMS = 23
+    buf = ctypes.create_unicode_buffer(MAX_PATH)
+    ctypes.windll.shell32.SHGetSpecialFolderPathW( None, buf, CSIDL_PROGRAMS, 0 )
+    programs_dir = buf.value
+    ctypes.windll.shell32.SHGetSpecialFolderPathW( None, buf, CSIDL_COMMON_PROGRAMS, 0 )
+    common_programs_dir = buf.value
+
+    startmenu_dirs = [
+        programs_dir,
+        common_programs_dir
+    ]
+
+    for startmenu_dir in startmenu_dirs:
+        for location, dirs, files in os.walk( startmenu_dir ):
+            for filename in files:
+                if not filename.lower().endswith(&quot;.lnk&quot;):
+                    continue
+                name, ext = os.path.splitext(filename)
+                item = ( name, window.command_ShellExecute( None, os.path.join(location,filename), u&quot;&quot;, u&quot;&quot; ) )
+                startmenu_items.append(item)
+
+    startmenu_items.sort()
+
+    window.launcher.command_list += startmenu_items</code></pre>
+<h2>独自のコマンドラインルールを追加するには</h2>
+<p>CraftLaunchでは、window.commandline_list に独自のオブジェクトを追加することで、コマンドラインの解釈/実行方法をカスタマイズすることが出来ます。</p>
+<p>この例では、URLが特定の場所のときだけ、デフォルトのブラウザの変わりに、IEを使って開く処理を追加しています。</p>
+<pre><code>import urlparse
+class commandline_MyExecuteURL:
+    def __init__(self):
+        pass
+    def onCandidate( self, update_info ):
+        return []
+
+    def onEnter( self, commandline, text, mod ):
+
+        if not (text.lower().startswith(&quot;http:&quot;) or text.lower().startswith(&quot;https:&quot;)):
+            return False
+
+        parsed_url = urlparse.urlparse(text)
+
+        ie_list = [
+            &quot;yahoo.co.jp&quot;,
+            &quot;biglobe.ne.jp&quot;,
+        ]
+
+        browser = None
+        for ie_loc in ie_list:
+            if parsed_url.netloc.lower().endswith(ie_loc):
+                browser = &quot;C:\Program Files\Internet Explorer\iexplore.exe&quot;
+
+        def jobShellExecute( job_item ):
+            if browser:
+                shellExecute( None, None, browser, text, u&quot;&quot; )
+            else:
+                shellExecute( None, None, text, u&quot;&quot;, u&quot;&quot; )
+        def jobShellExecuteFinished( job_item ):
+            pass
+        job_item = JobItem( jobShellExecute, jobShellExecuteFinished )
+        JobQueue.defaultQueue().enqueue(job_item)
+        commandline.appendHistory( text )
+
+        commandline.quit()
+        return True
+    def onStatusString( self, text ):
+        return None
+window.commandline_list = [ commandline_MyExecuteURL() ] + window.commandline_list</code></pre>
+<h2>ディレクトリ名を入力してファイラで開くには</h2>
+<p>CraftLaunchでは、window.commandline_list に独自のオブジェクトを追加することで、コマンドラインの解釈/実行方法をカスタマイズすることが出来ます。</p>
+<p>下の例では、以下のような処理を行っています。</p>
+<ul>
+<li>入力された文字列を、区切り文字 ； で分解して、最初の引数がディレクトリ名かどうかチェック。 ディレクトリではなかったら、Falseを返す。(次の評価へ)</li>
+<li>ディレクトリ名なら、ファイラで開く。</li>
+<li>コマンド履歴に追加</li>
+</ul>
+<pre><code>class commandline_OpenByFiler:
+    def __init__(self):
+        pass
+    def onCandidate( self, update_info ):
+        return []
+
+    def onEnter( self, commandline, text, mod ):
+
+        args = text.split(&#x27;;&#x27;)
+        dirname = args[0].replace(&#x27;/&#x27;,&#x27;\\&#x27;).rstrip(&#x27;\\&#x27;)
+        if not os.path.exists(dirname) or not os.path.isdir(dirname):
+            return False
+
+        def jobOpenByFiler( job_item ):
+            filer = r&quot;c:\ols\cfiler\cfiler.exe&quot;
+            arg = &#x27;-L&quot;%s&quot; -R&quot;%s&quot;&#x27; % (dirname, dirname)
+            directory = &quot;c:\ols\cfiler&quot;
+            #print [ filer, arg, directory ]
+            clnch_misc.shellExecute( None, None, filer, arg, directory )
+        def jobOpenByFilerFinished( job_item ):
+            pass
+        job_item = JobItem( jobOpenByFiler, jobOpenByFilerFinished )
+        JobQueue.defaultQueue().enqueue(job_item)
+        commandline.appendHistory( text )
+
+        commandline.quit()
+        return True
+    def onStatusString( self, text ):
+        return None
+window.commandline_list.insert( 0, commandline_OpenByFiler() );</code></pre>
+</main>
+<footer>&copy; craftware</footer>
+</body>
+</html>

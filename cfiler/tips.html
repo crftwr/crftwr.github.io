@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tips - 内骨格 | craftware</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header><span><a href="../">&larr; craftware</a></span><span><a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
+<main>
+<h1>Tips - 内骨格</h1>
+<p>内骨格のカスタマイズ方法や便利な使い方を集めたTips集です。</p>
+<h2>キーに機能を割り当てる</h2>
+<p>キーボードのキーに機能を割り当てるには、 window.keymap を設定します。</p>
+<p>内骨格が標準で搭載している機能を割り当てるには、以下のように、ソースコードの cfiler_mainwindow.py を参照し、window オブジェクトの command_ で始まるメソッドを割り当てます。</p>
+<pre><code>window.keymap[ KeyEvent( VK_LEFT, 0 ) ] = window.command_FocusLeft
+window.keymap[ KeyEvent( VK_RIGHT, 0 ) ] = window.command_FocusRight</code></pre>
+<p>この例では、← → キーで、アクティブペインを切り替えを割り当てています。</p>
+<p>標準では、command_FocusLeftOrGotoParentDir と command_FocusRightOrGotoParentDir が割り当てられており、アクティブペインの切り替えと親ディレクトリの移動を兼ねたメソッドが割り当てられていますが、この挙動が気に入らない方は、上記のように設定すると良いでしょう。</p>
+<p>内骨格が標準で搭載していない機能を割り当てるには、自分で関数やクラスを定義して、以下のように割り当てます。</p>
+<pre><code>def command_HelloWorld():
+    print &quot;HelloWorld&quot;
+window.keymap[ KeyEvent(ord(&#x27;X&#x27;),MODKEY_SHIFT) ] = command_HelloWorld</code></pre>
+<p>この例では、Shift + X キーを押したときに、command_HelloWorld という関数を呼び出すように設定しています。</p>
+<h2>Jキーで表示されるジャンプ先リストをカスタマイズする</h2>
+<p>window.jump_list を設定します。</p>
+<pre><code>window.jump_list += [
+    ( u&quot;OLS&quot;,       u&quot;c:\\ols&quot; ),
+    ( u&quot;PROJECT&quot;,   u&quot;c:\\project&quot; ),
+    ( u&quot;MUSIC&quot;,     u&quot;e:\\music&quot; ),
+]</code></pre>
+<p>Python の文字列の書き方に注意する必要があります。</p>
+<p>ファイルパスには、\ のかわりに、\\ をつかいます。\はエスケープの制御文字として解釈されるからです。</p>
+<p>または、ur&quot;c:\project&quot; のように、クオーテーションの前に r をつけると、そのまま \ を使えます。</p>
+<p>また、\\ や r を使いたくない場合は、u&quot;e:/music&quot; のように、 \ のかわりに / を使うこともできます。</p>
+<p>内骨格は、\ と / の両方をディレクトリ区切り文字として解釈します。</p>
+<p>クオーテーションの前に u がつけて、UNICODE文字列を設定する必要があります。</p>
+<p>内骨格はファイルパスを内部的にUNICODEで扱います。</p>
+<h2>フィルタリストをカスタマイズする</h2>
+<p>内骨格には、拡張子などによってファイルリストに表示するファイルを絞り込む 『フィルタ』機能 が備わっています。</p>
+<p>また、フィルタを使って、ファイルを選択する 『フィルタ選択』機能が備わっています。</p>
+<p>フィルタをカスタマイズするには window.filter_list を設定します。</p>
+<pre><code>window.filter_list += [
+    ( u&quot;ALL&quot;,       filter_Default( &quot;*&quot; ) ),
+    ( u&quot;SOURCE&quot;,    filter_Default( &quot;*.cpp *.c *.h *.py *.pyw *.fx&quot; ) ),
+    ( u&quot;BOOKMARK&quot;,  filter_Bookmark() ),
+]</code></pre>
+<p>フィルタ選択のパターンをカスタマイズするには window.select_filter_list を設定します。</p>
+<pre><code>window.select_filter_list += [
+    ( u&quot;SOURCE&quot;,   filter_Default( &quot;*.cpp *.c *.h *.py *.pyw *.fx&quot;, dir_policy=None ) ),
+    ( u&quot;BOOKMARK&quot;, filter_Bookmark(dir_policy=None) ),
+]</code></pre>
+<h2>内骨格からGoogle検索する</h2>
+<p>内骨格の初期config.pyには、&quot;Google&quot;コマンドが用意されています。</p>
+<p>Xキーを押して、以下のように入力します。</p>
+<pre><code>Google;&lt;検索語&gt;</code></pre>
+<p>たとえば、以下のように入力します。</p>
+<pre><code>Google;内骨格 カスタマイズ</code></pre>
+<p>入力したコマンドは、履歴として保存されます。</p>
+<h2>内骨格から 英和 / 和英 辞書を検索する</h2>
+<p>内骨格の初期config.pyには、&quot;Eijiro&quot;コマンドが用意されています。</p>
+<p>Xキーを押して、以下のように入力します。</p>
+<pre><code>Eijiro;&lt;検索語&gt;</code></pre>
+<p>たとえば、以下のように入力します。</p>
+<pre><code>Eijiro;endoskeleton</code></pre>
+<p>入力したコマンドは、履歴として保存されます。</p>
+<h2>ファイルの秒の表示をOn/Offする</h2>
+<p>Zキーを押して表示される設定メニューの、『秒表示ON』 または 『秒表示OFF』 を選択することで、内骨格のファイルリストの秒表示の有無を切り替えることが出来ます。</p>
+<h2>隠しファイルの表示をOn/Offする</h2>
+<p>Zキーを押して表示される設定メニューの、『隠しファイルON』 または 『隠しファイルOFF』 を選択することで、隠しファイルの表示の有無を切り替えることが出来ます。</p>
+<h2>音楽を再生する</h2>
+<p>内骨格は音楽再生機能を内蔵しています。</p>
+<p>*.mp3 や *.wma ファイルにカーソルを合わせて Enter キーを押すと、ファイルリストに表示されているすべての音楽ファイルがプレイリストに登録され、再生が開始します。</p>
+<p>Search 機能を応用することで、複数のディレクトリにまたがる音楽ファイルを、プレイリストに登録することもできます。</p>
+<p>たとえば、</p>
+<pre><code>c:/music/artist1/album1/*
+c:/music/artist1/album2/*
+c:/music/artist1/album3/*</code></pre>
+<p>のような複数のアルバムを連続再生する場合、</p>
+<pre><code>c:/music/artist1/</code></pre>
+<p>の下で、Shift-F を押し、* というパターンで検索を行い、artist1 ディレクトリ以下のすべてのファイルを列挙します。</p>
+<p>検索結果をファイルリストに反映させた上で、任意の音楽ファイルを Enter すると、検索結果のすべての音楽ファイルがプレイリストに登録されます。</p>
+</main>
+<footer>&copy; craftware</footer>
+</body>
+</html>
