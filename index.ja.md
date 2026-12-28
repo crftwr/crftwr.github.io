@@ -1,8 +1,6 @@
 ---
 layout: default
-lang: ja
 description: コンピュータをもっと速く操作するための、キーボード中心のツール。Windows、macOS、ターミナルに対応。
-alt: /
 lang_key: craftware-lang
 ---
 

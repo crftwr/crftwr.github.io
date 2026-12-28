@@ -1,5 +1,5 @@
-{%- comment -%} The top page's product cards and other products, in the page's language. {%- endcomment -%}
-{%- assign ja = false -%}{%- if page.lang == "ja" -%}{%- assign ja = true -%}{%- endif -%}
+{%- comment -%} The top page's product cards and other products, in the page's language (a page whose source ends in ".ja.md" is Japanese). {%- endcomment -%}
+{%- assign ja = false -%}{%- assign path_tail = page.path | slice: -6, 6 -%}{%- if path_tail == ".ja.md" -%}{%- assign ja = true -%}{%- endif -%}
 <div class="cards">
 {%- for p in site.data.products.current %}
 {%- if ja %}{% assign url = p.url_ja | default: p.url %}{% assign what = p.what_ja %}{% else %}{% assign url = p.url %}{% assign what = p.what %}{% endif %}

@@ -1,17 +1,29 @@
 {%- comment -%}
+  Language, as on Keyhac's site: a page is Japanese when its source ends in
+  ".ja.md", and its counterpart is the same path with ".ja" added or taken
+  away (index.md and index.ja.md, exohands/index.md and exohands/index.ja.md).
+  The language switcher appears only when that counterpart exists.
+
   Front matter a page may set:
-    title       the page's own title; the top page has none
-    lang        en (default) or ja
+    title       the page's own title; the top pages have none
     description for search engines and link previews
-    alt         the same page in the other language, as a path ("/exohands/ja/")
-    prefer_ja   on an English page with alt: a visitor who prefers Japanese is
-                sent to alt (a language picked in the header wins after that)
+    prefer_ja   on an English page: a visitor who prefers Japanese is sent to
+                its Japanese page (a language picked in the header wins after that)
     lang_key    the localStorage key that remembers the picked language
     icon        the page's favicon
 {%- endcomment -%}
-{%- assign lang = page.lang | default: "en" -%}
-{%- if lang == "ja" -%}{%- assign home_url = "/ja/" -%}{%- else -%}{%- assign home_url = "/" -%}{%- endif -%}
-{%- assign is_home = false -%}{%- if page.url == "/" or page.url == "/ja/" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign lang = "en" -%}
+{%- assign path_tail = page.path | slice: -6, 6 -%}
+{%- if path_tail == ".ja.md" -%}{%- assign lang = "ja" -%}{%- endif -%}
+{%- if lang == "ja" -%}
+  {%- assign alt_path = page.path | remove: ".ja.md" | append: ".md" -%}
+  {%- assign home_url = "/index.ja.html" -%}
+{%- else -%}
+  {%- assign alt_path = page.path | remove: ".md" | append: ".ja.md" -%}
+  {%- assign home_url = "/" -%}
+{%- endif -%}
+{%- assign alt_page = site.pages | where: "path", alt_path | first -%}
+{%- assign is_home = false -%}{%- if page.path == "index.md" or page.path == "index.ja.md" -%}{%- assign is_home = true -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
@@ -20,12 +32,12 @@
 <title>{% if page.title and is_home == false %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
 {% if page.description %}<meta name="description" content="{{ page.description | escape }}">
 {% endif %}
-{%- if page.alt %}
-{%- if lang == "ja" %}{% assign en_url = page.alt %}{% assign ja_url = page.url %}{% else %}{% assign en_url = page.url %}{% assign ja_url = page.alt %}{% endif %}
+{%- if alt_page %}
+{%- if lang == "ja" %}{% assign en_url = alt_page.url %}{% assign ja_url = page.url %}{% else %}{% assign en_url = page.url %}{% assign ja_url = alt_page.url %}{% endif %}
 <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
 <link rel="alternate" hreflang="ja" href="{{ ja_url | absolute_url }}">
 {%- endif %}
-{%- if page.prefer_ja and page.alt %}
+{%- if page.prefer_ja and alt_page and lang == "en" %}
 <script>
 // A visitor who prefers Japanese is sent to the Japanese page. A language
 // picked in the header switcher wins over the browser's languages from then on.
@@ -39,7 +51,7 @@
       if (primary === 'ja' || primary === 'en') { lang = primary; break; }
     }
   }
-  if (lang === 'ja') location.replace('{{ page.alt | relative_url }}' + location.hash);
+  if (lang === 'ja') location.replace('{{ alt_page.url | relative_url }}' + location.hash);
 })();
 </script>
 {%- endif %}
@@ -48,15 +60,15 @@
 </head>
 <body>
 <header><span>{% unless is_home %}<a href="{{ home_url | relative_url }}">&larr; craftware</a>{% endunless %}</span><span>
-{%- if page.alt -%}
-{%- if lang == "ja" -%}<a href="{{ page.alt | relative_url }}" hreflang="en" lang="en" data-lang="en">English</a> | <strong>日本語</strong>
-{%- else -%}<strong>English</strong> | <a href="{{ page.alt | relative_url }}" hreflang="ja" lang="ja" data-lang="ja">日本語</a>{%- endif %} &middot; {% endif -%}
+{%- if alt_page -%}
+{%- if lang == "ja" -%}<a href="{{ alt_page.url | relative_url }}" hreflang="en" lang="en" data-lang="en">English</a> | <strong>日本語</strong>
+{%- else -%}<strong>English</strong> | <a href="{{ alt_page.url | relative_url }}" hreflang="ja" lang="ja" data-lang="ja">日本語</a>{%- endif %} &middot; {% endif -%}
 <a href="https://github.com/crftwr">GitHub</a> &middot; <a href="https://x.com/crftwr">X</a></span></header>
 <main>
 {{ content }}
 </main>
 <footer>&copy; craftware</footer>
-{%- if page.alt and page.lang_key %}
+{%- if alt_page and page.lang_key %}
 <script>
 // Picking a language in the header switcher is remembered.
 document.querySelectorAll('header a[data-lang]').forEach(function (a) {

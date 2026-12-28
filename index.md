@@ -1,7 +1,6 @@
 ---
 layout: default
 description: Keyboard-driven tools for operating your computer faster. Windows, macOS, and terminal.
-alt: /ja/
 prefer_ja: true
 lang_key: craftware-lang
 ---

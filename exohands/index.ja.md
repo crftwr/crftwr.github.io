@@ -1,16 +1,14 @@
 ---
 layout: default
 title: ExoHands
-lang: ja
 description: "ExoHands: どのデスクトップアプリでも、あなたの代わりではなく、あなたと並んで働く AI エージェント。Windows と macOS に対応。"
 icon: /exohands/images/icon.svg
-alt: /exohands/
 lang_key: craftware-lang
 ---
 
 <h1 class="logo"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="../images/logo-dark.svg">
-<img src="../images/logo-light.svg" alt="ExoHands" width="245" height="48">
+<source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
+<img src="images/logo-light.svg" alt="ExoHands" width="245" height="48">
 </picture></h1>
 
 <p class="lead">どのアプリも、キーボードと AI で、自分の手のように。</p>

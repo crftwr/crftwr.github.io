@@ -3,7 +3,6 @@ layout: default
 title: ExoHands
 description: "ExoHands: an AI agent that works in any desktop app on Windows and macOS, alongside you rather than in your place."
 icon: /exohands/images/icon.svg
-alt: /exohands/ja/
 prefer_ja: true
 lang_key: craftware-lang
 ---

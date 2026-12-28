@@ -26,7 +26,7 @@ current:
     image: /images/4.png
   - name: ExoHands
     url: /exohands/
-    url_ja: /exohands/ja/
+    url_ja: /exohands/index.ja.html
     what: AI agent that works in any desktop app, alongside you (in development)
     what_ja: どのデスクトップアプリでも、あなたと並んで働く AI エージェント（開発中）
     image: /images/5.png
