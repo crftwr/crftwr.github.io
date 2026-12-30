@@ -1,0 +1,11 @@
+# Written by tools/release_page.py in ExoHands' repository (make release-page).
+version: "1.0.0"
+macos:
+  url: "https://github.com/crftwr/crftwr.github.io/releases/download/exohands-v1.0.0/ExoHands-1.0.0-macos.dmg"
+  mb: 159
+windows_x64:
+  url: "https://github.com/crftwr/crftwr.github.io/releases/download/exohands-v1.0.0/ExoHands-1.0.0-win-x64.zip"
+  mb: 104
+windows_arm64:
+  url: "https://github.com/crftwr/crftwr.github.io/releases/download/exohands-v1.0.0/ExoHands-1.0.0-win-arm64.zip"
+  mb: 93

@@ -17,8 +17,17 @@ lang_key: craftware-lang
 ExoHands is a desktop app for Windows and macOS that lets an AI agent work in any
 application on your own machine, alongside you rather than in your place.
 
-<p class="status"><b>In development.</b> ExoHands has not been released yet, so there is nothing to download.
-It will be offered here, and for Windows in the Microsoft Store.</p>
+## Download
+
+{% assign d = site.data.exohands %}
+Version {{ d.version }}:
+{% if d.store %}
+- [Windows, from the Microsoft Store]({{ d.store }}){% endif %}{% if d.windows_x64 %}
+- [Windows, x64 (zip)]({{ d.windows_x64.url }}) ({{ d.windows_x64.mb }} MB){% endif %}{% if d.windows_arm64 %}
+- [Windows, ARM64 (zip)]({{ d.windows_arm64.url }}) ({{ d.windows_arm64.mb }} MB){% endif %}{% if d.macos %}
+- [macOS 14 or later, Apple silicon (DMG)]({{ d.macos.url }}) ({{ d.macos.mb }} MB){% endif %}
+
+On Windows, extract the zip and start `ExoHands.exe`. The zip is not signed, so Windows may warn you: before you extract it, open its Properties and select Unblock.
 
 ## What it does
 
@@ -46,11 +55,13 @@ On a Mac, Alt is the Option key and Backspace is the Delete key.
 
 ## What is sent, and what is kept
 
-- What a task reads from windows and files is sent to Claude. Recordings of what tasks did stay on your computer for 30 days; those a skill was learned from stay as long as the skill keeps them.
-- Watching is yours to turn off. While it is on, the applications, windows and pages you use, what you pressed and what fields ended up holding are sent to Claude to learn from. Numbers, keys and tokens are masked, and a long value is sent only as its length.
-- What watching must not see (password fields, private windows, password managers, banking and health sites, and what you add) is never recorded, so it is never sent. A recording stays only until ExoHands has learned from it, and never longer than 7 days.
+- What a task reads from windows and files is sent to the AI service you chose. Recordings of what tasks did stay on your computer for 30 days; those a skill was learned from stay as long as the skill keeps them.
+- Watching is yours to turn off. While it is on, the applications, windows and pages you use, what you pressed and what fields ended up holding are sent to that service to learn from. Numbers, keys and tokens are masked, and a long value is sent only as its length.
+- What watching must not see (password fields, private windows, password managers, banking and health sites, and what you add) is never recorded, so it is never sent. A recording stays only until ExoHands has learned from it, and one older than 7 days is deleted when ExoHands starts.
+
+The [privacy policy](privacy/) has the details.
 
 ## What it needs
 
 - Windows or macOS. On macOS it asks for the Accessibility permission, and for Screen Recording when a picture of a window is first needed.
-- Claude, through Claude Code with the sign-in and plan you have, or through the Claude API.
+- An AI service of your own: Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity, with the sign-in and plan you have, or the Claude API.

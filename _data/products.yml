@@ -27,8 +27,8 @@ current:
   - name: ExoHands
     url: /exohands/
     url_ja: /exohands/index.ja.html
-    what: AI agent that works in any desktop app, alongside you (in development)
-    what_ja: どのデスクトップアプリでも、あなたと並んで働く AI エージェント（開発中）
+    what: AI agent that works in any desktop app, alongside you
+    what_ja: どのデスクトップアプリでも、あなたと並んで働く AI エージェント
     image: /images/5.png
 other:
   - name: Keyhac 1
