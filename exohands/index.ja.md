@@ -30,10 +30,10 @@ Windows では、zip を展開して `ExoHands.exe` を起動します。zip に
 ## スクリーンショット
 
 <div class="shots">
-<figure><a href="images/plan-ja.png"><img src="images/plan-ja.png" alt="計画を見せて、「開始」を待ちます" width="990" height="660" loading="lazy"></a><figcaption>計画を見せて、「開始」を待ちます</figcaption></figure>
-<figure><a href="images/running-ja.png"><img src="images/running-ja.png" alt="手順を追い、一時停止や停止もできます" width="990" height="660" loading="lazy"></a><figcaption>手順を追い、一時停止や停止もできます</figcaption></figure>
-<figure><a href="images/files-ja.png"><img src="images/files-ja.png" alt="計画の範囲外のことは、承認を求めます" width="990" height="660" loading="lazy"></a><figcaption>計画の範囲外のことは、承認を求めます</figcaption></figure>
-<figure><a href="images/answer-ja.png"><img src="images/answer-ja.png" alt="自分のファイルについて質問できます" width="990" height="660" loading="lazy"></a><figcaption>自分のファイルについて質問できます</figcaption></figure>
+<figure><a href="images/plan-ja.png"><img src="images/plan-ja.png" alt="計画を見せて、「開始」を待ちます" width="320" height="213" loading="lazy"></a><figcaption>計画を見せて、「開始」を待ちます</figcaption></figure>
+<figure><a href="images/running-ja.png"><img src="images/running-ja.png" alt="手順を追い、一時停止や停止もできます" width="320" height="213" loading="lazy"></a><figcaption>手順を追い、一時停止や停止もできます</figcaption></figure>
+<figure><a href="images/files-ja.png"><img src="images/files-ja.png" alt="計画の範囲外のことは、承認を求めます" width="320" height="213" loading="lazy"></a><figcaption>計画の範囲外のことは、承認を求めます</figcaption></figure>
+<figure><a href="images/answer-ja.png"><img src="images/answer-ja.png" alt="自分のファイルについて質問できます" width="320" height="213" loading="lazy"></a><figcaption>自分のファイルについて質問できます</figcaption></figure>
 </div>
 
 画面のタスクは見本です。
