@@ -14,6 +14,9 @@ pre { background: var(--code); padding: 16px; overflow: auto; border-radius: 6px
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .shot img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 .shot { margin-bottom: 8px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px 16px; margin: 0 0 16px; }
+.shots figure { margin: 0; } .shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
 .lead { font-size: 1.25em; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
 .card { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); }

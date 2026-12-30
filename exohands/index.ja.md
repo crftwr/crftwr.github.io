@@ -27,6 +27,17 @@ ExoHands は、あなたのパソコンにあるどのアプリケーション�
 
 Windows では、zip を展開して `ExoHands.exe` を起動します。zip には署名がないので、Windows が警告を出すことがあります。展開する前に、zip の「プロパティ」で「許可する」を選んでください。
 
+## スクリーンショット
+
+<div class="shots">
+<figure><a href="images/plan-ja.png"><img src="images/plan-ja.png" alt="計画を見せて、「開始」を待ちます" width="990" height="660" loading="lazy"></a><figcaption>計画を見せて、「開始」を待ちます</figcaption></figure>
+<figure><a href="images/running-ja.png"><img src="images/running-ja.png" alt="手順を追い、一時停止や停止もできます" width="990" height="660" loading="lazy"></a><figcaption>手順を追い、一時停止や停止もできます</figcaption></figure>
+<figure><a href="images/files-ja.png"><img src="images/files-ja.png" alt="計画の範囲外のことは、承認を求めます" width="990" height="660" loading="lazy"></a><figcaption>計画の範囲外のことは、承認を求めます</figcaption></figure>
+<figure><a href="images/answer-ja.png"><img src="images/answer-ja.png" alt="自分のファイルについて質問できます" width="990" height="660" loading="lazy"></a><figcaption>自分のファイルについて質問できます</figcaption></figure>
+</div>
+
+画面のタスクは見本です。
+
 ## できること
 
 - してほしいこと、聞きたいこと、見せてほしいことを伝えると、いつも使っているアプリケーションの中で作業します。人と同じように、ウインドウを読み、ボタンを押し、文字を入力し、項目を選びます。

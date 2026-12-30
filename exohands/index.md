@@ -29,6 +29,17 @@ Version {{ d.version }}:
 
 On Windows, extract the zip and start `ExoHands.exe`. The zip is not signed, so Windows may warn you: before you extract it, open its Properties and select Unblock.
 
+## Screenshots
+
+<div class="shots">
+<figure><a href="images/plan-en.png"><img src="images/plan-en.png" alt="It shows its plan and waits for Start" width="990" height="660" loading="lazy"></a><figcaption>It shows its plan and waits for Start</figcaption></figure>
+<figure><a href="images/running-en.png"><img src="images/running-en.png" alt="Follow each step, and pause or stop it" width="990" height="660" loading="lazy"></a><figcaption>Follow each step, and pause or stop it</figcaption></figure>
+<figure><a href="images/files-en.png"><img src="images/files-en.png" alt="What goes beyond the plan needs your approval" width="990" height="660" loading="lazy"></a><figcaption>What goes beyond the plan needs your approval</figcaption></figure>
+<figure><a href="images/answer-en.png"><img src="images/answer-en.png" alt="Ask about your own files" width="990" height="660" loading="lazy"></a><figcaption>Ask about your own files</figcaption></figure>
+</div>
+
+The tasks shown are examples.
+
 ## What it does
 
 - Say what should be done, asked or shown, and it works in the applications you already use: it reads their windows, presses, types and chooses, as you would.
