@@ -30,6 +30,12 @@ current:
     what: AI agent that works in any desktop app, alongside you
     what_ja: どのデスクトップアプリでも、あなたと並んで働く AI エージェント
     image: /images/5.png
+  - name: Phonolite
+    url: https://crftwr.github.io/phonolite/
+    url_ja: https://crftwr.github.io/phonolite/index.ja.html
+    what: Pocket music studio for dual-screen Android handhelds
+    what_ja: 2画面の Android 携帯ゲーム機のためのポケット音楽スタジオ
+    image: /images/6.jpg
 other:
   - name: Keyhac 1
     url: https://crftwr.github.io/keyhac/
