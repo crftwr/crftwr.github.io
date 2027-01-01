@@ -9,3 +9,4 @@ windows_x64:
 windows_arm64:
   url: "https://github.com/crftwr/crftwr.github.io/releases/download/exohands-v1.0.0/ExoHands-1.0.0-win-arm64.zip"
   mb: 93
+store: "https://apps.microsoft.com/detail/9npgq7jjn63d"
